@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUMTEK PMI Jakarta Pusat 2026</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+
+  <!-- NAVBAR -->
+  <nav class="bg-red-700 text-white p-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">
+        JUMTEK PMI Jakarta Pusat 2026
+      </h1>
+
+      <div class="space-x-4">
+        <a href="#" class="hover:text-blue-200">Home</a>
+
+        <a href="https://tally.so/r/5BE0jN"
+           target="_blank"
+           class="hover:text-blue-200">
+           Pendaftaran JUMTEK
+        </a>
+
+        <a href="https://tally.so/r/OD86OR"
+           target="_blank"
+           class="hover:text-blue-200">
+           Pendaftaran Peserta
+        </a>
+
+        <a href="https://drive.google.com/drive/u/0/folders/1xK_BnZ2ohPkjAgwdWNRyIf5pAAhrz9nx"
+           target="_blank"
+           class="hover:text-blue-200">
+           Technical Meeting
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="bg-blue-700 text-white py-20">
+    <div class="container mx-auto text-center px-4">
+
+      <h2 class="text-5xl font-bold mb-6">
+        JUMBARA dan Temu Karya
+      </h2>
+
+      <p class="text-xl mb-8">
+        PMI Kota Administrasi Jakarta Pusat Tahun 2026
+      </p>
+
+      <a href="https://tally.so/r/5BE0jN"
+         target="_blank"
+         class="bg-red-600 hover:bg-red-700 px-8 py-4 rounded-xl text-lg font-bold">
+         Daftar Sekarang
+      </a>
+
+    </div>
+  </section>
+
+  <!-- PESERTA -->
+  <section class="py-16 bg-gray-100">
+    <div class="container mx-auto px-4">
+
+      <h2 class="text-3xl font-bold text-center text-red-700 mb-10">
+        Data Peserta
+      </h2>
+
+      <div id="peserta-container"
+           class="grid md:grid-cols-3 gap-6">
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const sheetURL =
+    "https://opensheet.elk.sh/1vQbT19G0SRK6Gi3PU3j658UsPRFAxkEVnNJi6FoIxt_XZQ6R8xSWwx8AUHgaR6OEjP5yMKuHckYu98P/Sheet1";
+
+    async function loadPeserta() {
+
+      const response = await fetch(sheetURL);
+      const data = await response.json();
+
+      const container =
+      document.getElementById("peserta-container");
+
+      data.forEach(item => {
+
+        container.innerHTML += `
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+
+            <img src="${item['Foto Diri']}"
+                 class="w-full h-72 object-cover">
+
+            <div class="p-5">
+
+              <h3 class="text-xl font-bold text-red-700 mb-2">
+                ${item['Nama Lengkap']}
+              </h3>
+
+              <p>
+                <strong>Tingkatan:</strong>
+                ${item['Tingkatan Peserta']}
+              </p>
+
+              <p>
+                <strong>Sekolah:</strong>
+                ${item['Nama Sekolah']}
+              </p>
+
+              <p>
+                <strong>Kecamatan:</strong>
+                ${item['Asal Kecamatan']}
+              </p>
+
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    loadPeserta();
+  </script>
+
+</body>
+</html>
